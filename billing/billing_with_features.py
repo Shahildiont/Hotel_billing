@@ -10,7 +10,7 @@ while True:
             print("\n---MAIN DISH AND SIDE DISH---")
         elif order == 'n':
             print("Order not taken")
-            break
+            raise SystemExit
         elif order == 'd':
             try:
                 dev=input("To add new dishes in menu press(a) & to delete(f):")
