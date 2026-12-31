@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f3f1ea">
+<title>Hotel Billing — Tap. Stack. Settle.</title>
+<meta name="description" content="A fast counter for a pure veg kitchen. Tap a dish, watch the bill add up, print it in a second.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ff5b1f'/%3E%3Cpath d='M18 44h28M22 44a10 10 0 0 1 20 0M32 32v-4' fill='none' stroke='%23210d04' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='25' r='3.5' fill='%23210d04'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style id="pageStyle"></style>
+</head>
+<body>
+
+<!-- Floating nav -->
+<div class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="nav-brand" href="#top" aria-label="Hotel Billing, back to top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 17.5h15"/><path d="M6.8 17.5a5.2 5.2 0 0 1 10.4 0"/><path d="M12 12.3v-1.6"/><circle cx="12" cy="9.2" r="1.5"/></svg>
+      </span>
+      <span class="nav-name" id="shopNameNav">Hotel Billing</span>
+      <span class="nav-tag">Counter</span>
+    </a>
+    <div class="nav-right">
+      <span class="nav-status"><i aria-hidden="true"></i>Counter live <b id="navClock">--:--</b></span>
+      <button type="button" class="nav-edit" id="editMenuBtn" aria-label="Customise menu, hotel details and bill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="m13.5 7.5 3 3"/></svg>
+        <span>Customise</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+  <div class="hero-inner">
+    <p class="hero-kicker reveal">
+      <span class="chip"><i aria-hidden="true"></i><span id="shopTagline">Pure veg &middot; Dine-in</span></span>
+      <span class="kicker-text">A counter that keeps up with the kitchen</span>
+    </p>
+    <h1 class="hero-title">
+      <span class="w" style="--d:40ms">Tap.</span>
+      <span class="w w-serif" style="--d:130ms">Stack.</span>
+      <span class="w" style="--d:220ms">Settle.</span>
+      <svg class="hero-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 5.4 4.1 8.6 9.5 9.5-5.4.9-8.6 4.1-9.5 9.5-.9-5.4-4.1-8.6-9.5-9.5 5.4-.9 8.6-4.1 9.5-9.5z"/></svg>
+    </h1>
+    <div class="hero-foot">
+      <p class="hero-sub reveal" style="--rd:80ms">Pick a dish, watch the bill add up, print it in a second. No typing. No waiting at the counter.</p>
+      <div class="hero-cta reveal" style="--rd:180ms">
+        <a class="btn-primary" href="#counter">Start an order
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+        </a>
+        <button type="button" class="btn-ghost" id="heroEditBtn">Make it yours</button>
+      </div>
+      <div class="hero-badge" aria-hidden="true">
+        <svg class="badge-ring" viewBox="0 0 120 120">
+          <defs><path id="badgeCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <text><textPath id="badgeText" href="#badgeCircle" startOffset="0">PURE VEG &#183; FAST BILLING &#183; DAILY &#183; </textPath></text>
+        </svg>
+        <svg class="badge-star" viewBox="0 0 24 24"><path d="M12 1.5c.9 5.4 4.1 8.6 9.5 9.5-5.4.9-8.6 4.1-9.5 9.5-.9-5.4-4.1-8.6-9.5-9.5 5.4-.9 8.6-4.1 9.5-9.5z"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Moving price strip -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee"><div class="marquee-track" id="marqueeTrack"></div></div>
+</div>
+
+<!-- Counter -->
+<main class="counter" id="counter">
+  <div class="counter-head reveal">
+    <div>
+      <p class="kicker"><b>01</b> The counter</p>
+      <h2 class="sec-title">Build the <em>bill.</em></h2>
+    </div>
+    <p class="counter-note">Tap a dish or search by code. Everything lands on the ticket on your right.</p>
+  </div>
+
+  <div class="workspace">
+    <!-- Menu side -->
+    <section class="menu-pane" aria-label="Menu">
+      <div class="menu-tools">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="searchInput" type="text" placeholder="Search dish or code" autocomplete="off" spellcheck="false" aria-label="Search dishes by name or code">
+          <kbd>/</kbd>
+        </label>
+        <div class="tabs" role="group" aria-label="Filter menu">
+          <button type="button" class="tab" data-tab="all" aria-pressed="true">All <span class="n" id="nAll">0</span></button>
+          <button type="button" class="tab" data-tab="main" aria-pressed="false">Main <span class="n" id="nMain">0</span></button>
+          <button type="button" class="tab" data-tab="side" aria-pressed="false">Side <span class="n" id="nSide">0</span></button>
+        </div>
+      </div>
+
+      <div class="menu-scroll" id="menuScroll">
+        <div id="menuGroups"></div>
+        <div class="empty-results" id="emptyResults">
+          <b>No dishes found</b>
+          <span id="emptyResultsText">Try another name or code.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order side -->
+    <aside class="order-pane" id="orderPane" aria-label="Current order">
+      <header class="op-head">
+        <div>
+          <p class="op-kicker" id="orderNoLabel">Order #001</p>
+          <h2>Current order</h2>
+        </div>
+        <div class="op-head-actions">
+          <button type="button" class="op-btn" id="clearBtn" disabled>Clear</button>
+          <button type="button" class="op-close" id="closeOrderBtn" aria-label="Close order">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="op-meta">
+        <label class="table-field">Table
+          <input id="tableInput" type="text" maxlength="8" placeholder="&mdash;" autocomplete="off" aria-label="Table number">
+        </label>
+        <span class="op-time" id="orderTimeLabel"></span>
+      </div>
+
+      <div class="op-items" id="orderItems"></div>
+
+      <footer class="op-foot">
+        <div class="op-count" id="orderCount">No items</div>
+        <div class="op-total"><span>Total</span><span class="val" id="orderTotal">&#8377;0</span></div>
+        <button type="button" class="btn-bill" id="billBtn" disabled>
+          <span>Bill &amp; print</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+      </footer>
+    </aside>
+  </div>
+</main>
+
+<!-- Closing strip -->
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p class="kicker reveal"><b>02</b> That&rsquo;s the bill</p>
+    <p class="foot-big reveal" style="--rd:60ms">Thank you.<br><em>Visit again.</em></p>
+    <div class="foot-meta reveal" style="--rd:140ms">
+      <span id="footShop">Hotel Billing &mdash; pure veg counter</span>
+      <span>Menu changes last until you close the page</span>
+      <span id="footYear">2026</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile order bar -->
+<button type="button" class="mbar" id="openOrderBtn" aria-label="Open current order">
+  <span class="mbar-count" id="mbarCount">0</span>
+  <span class="mbar-text"><b>View order</b><small id="mbarItems">No items yet</small></span>
+  <span class="mbar-total" id="mbarTotal">&#8377;0</span>
+  <span class="mbar-arrow" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+  </span>
+</button>
+
+<!-- Bill preview -->
+<div class="modal" id="billModal" role="dialog" aria-modal="true" aria-label="Bill preview" aria-hidden="true">
+  <div class="bill-card">
+    <button type="button" class="modal-x" id="closeBillBtn" aria-label="Close bill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="bill-wrap"><div class="bill-paper" id="billPaper"></div></div>
+    <div class="bill-actions">
+      <button type="button" class="btn-print" id="printBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg>
+        Print bill
+      </button>
+      <button type="button" class="btn-next" id="nextOrderBtn">New order</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit menu -->
+<div class="modal" id="editModal" role="dialog" aria-modal="true" aria-label="Edit menu" aria-hidden="true">
+  <div class="edit-card">
+    <div class="edit-head">
+      <div>
+        <h2>Make it yours</h2>
+        <p>Change dishes and rates, or make the bill your own. Everything is saved in this browser.</p>
+      </div>
+      <button type="button" class="icon-x" id="closeEditBtn" aria-label="Close edit menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="edit-tabs" role="tablist" aria-label="Customise sections">
+      <button type="button" class="etab" data-etab="dishes" aria-pressed="true">Dishes</button>
+      <button type="button" class="etab" data-etab="hotel" aria-pressed="false">Hotel &amp; bill</button>
+    </div>
+
+    <div class="edit-body" id="paneDishes">
+      <form class="edit-form" id="dishForm" novalidate>
+        <div class="form-top">
+          <span class="field-label" id="dishFormTitle">Add a dish</span>
+          <button type="button" class="link-btn" id="cancelEditBtn" hidden>Cancel</button>
+        </div>
+        <div class="field">
+          <span class="field-label">Dish group</span>
+          <div class="seg" role="group" aria-label="Dish group">
+            <button type="button" data-group="main" aria-pressed="true">Main dish</button>
+            <button type="button" data-group="side" aria-pressed="false">Side dish</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="dishCode">Item code</label>
+          <input id="dishCode" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 104" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="dishName">Dish name</label>
+          <input id="dishName" type="text" maxlength="40" placeholder="e.g. Poori" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="dishPrice">Price (&#8377;) <em>whole rupees</em></label>
+          <input id="dishPrice" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 30" autocomplete="off">
+        </div>
+        <div class="form-err" id="dishErr" role="alert"></div>
+        <button type="submit" class="btn-add">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span id="addDishLabel">Add dish</span>
+        </button>
+        <p class="edit-note">Tap the pencil on a dish to change its rate or details. Codes must be unique.</p>
+      </form>
+      <div class="edit-list-wrap">
+        <div class="edit-list" id="editList"></div>
+      </div>
+    </div>
+
+    <div class="edit-body hotel-body" id="paneHotel" hidden>
+      <form class="hotel-form" id="hotelForm" novalidate>
+        <div class="field">
+          <label for="shopName">Hotel name</label>
+          <input id="shopName" type="text" maxlength="34" placeholder="e.g. Hotel Billing" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="shopTaglineInput">Small line under the name</label>
+          <input id="shopTaglineInput" type="text" maxlength="40" placeholder="e.g. Pure veg &middot; Dine-in" autocomplete="off">
+          <p class="field-help">Shown under the hotel name on the bill, and in the top chip.</p>
+        </div>
+        <div class="field">
+          <label for="shopNote">Thank-you note on the bill</label>
+          <input id="shopNote" type="text" maxlength="60" placeholder="e.g. Thank you. Visit again." autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="paperSize">Receipt paper</label>
+          <select id="paperSize">
+            <option value="80">80 mm thermal (usual)</option>
+            <option value="58">58 mm thermal (small)</option>
+            <option value="a4">A4 sheet</option>
+          </select>
+          <p class="field-help">Used when you press Print. Pick the same paper in your printer.</p>
+        </div>
+        <div class="form-err" id="hotelErr" role="alert"></div>
+        <button type="submit" class="btn-add">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+          <span>Save hotel details</span>
+        </button>
+        <p class="edit-note">The bill preview and the printed receipt change right away.</p>
+      </form>
+      <div class="hotel-side">
+        <span class="field-label">Bill preview</span>
+        <div class="mini-bill" id="hotelMiniBill"></div>
+        <button type="button" class="btn-reset" id="resetBtn">Reset menu &amp; hotel to demo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="printArea"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
