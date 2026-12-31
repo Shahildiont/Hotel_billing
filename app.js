@@ -765,10 +765,19 @@
       if (document.body.classList.contains('order-open')) document.body.classList.remove('order-open');
       return;
     }
-    if (e.key === '/' && !isTyping(e.target) && !document.querySelector('.modal.open')) {
+    if (isTyping(e.target) || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('.modal.open')) return;
+    var key = e.key.toLowerCase();
+    if (key === '/') {
       e.preventDefault();
       searchInput.focus();
       searchInput.select();
+    } else if (key === 'c') {
+      e.preventDefault();
+      $('editMenuBtn').click();
+    } else if (key === 'b') {
+      e.preventDefault();
+      if (state.order.length) $('billBtn').click();
+      else toast('Add a dish first', 'error');
     }
   });
 
