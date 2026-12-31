@@ -15,7 +15,12 @@ This repo also has a browser counter for a PC at the billing desk. It works on p
 - Tap a dish to add it. Search by name or code. Set the table number. Press **Bill & print** to see the receipt and print it.
 - **Customise** (top right): add, edit, or delete dishes and their rates; change the hotel name, the small line under it, and the thank-you note; pick the receipt paper size (80 mm, 58 mm, or A4).
 - Menu and hotel details are saved in the browser, so they stay after a reload. The order and order number reset on reload.
-- Printing uses the browser print dialog, so any installed printer works: USB, Wi-Fi, or Save as PDF. Read [PRINTING.md](PRINTING.md) for the plan to add one-click and network printing.
+- Printing uses the browser print dialog, so any installed printer works: USB, Wi-Fi, or Save as PDF. Read [PRINTING.md](PRINTING.md) for the plan behind one-click and network printing.
+- One-click print on a PC: run `start-print.bat` (Windows) or `./start-print.sh` (Linux and macOS). The receipt goes to the default printer with no dialog. Set that printer in your operating system first. Close the window when you are done.
+- Shortcuts: `/` jumps to search, `C` opens Customise, `B` opens the bill preview, and `Esc` closes a dialog.
+- Install it like an app: the page has a web app manifest. Use **Install** in Chrome or Edge.
+- Optional print bridge (work in progress): `python3 print/bridge.py --printer 192.168.1.50:9100` listens on `127.0.0.1` only. The page does not call it yet. See [print/README.md](print/README.md).
+- Licence: MIT (see [LICENSE](LICENSE)). Read [CONTRIBUTING.md](CONTRIBUTING.md) before you send a change.
 
 The terminal version below still works the same way.
 
