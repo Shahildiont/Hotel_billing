@@ -4,6 +4,19 @@ A small Python billing program for local restaurants. Enter a dish by its code a
 
 It runs in the terminal and needs nothing except Python 3.
 
+## Web counter
+
+This repo also has a browser counter for a PC at the billing desk. It works on phones too.
+
+- Files: `index.html`, `styles.css`, `app.js`. No build step and no server code.
+- Run it: `python3 -m http.server 3000` in the repo root, then open `http://localhost:3000`.
+- Tap a dish to add it. Search by name or code. Set the table number. Press **Bill & print** to see the receipt and print it.
+- **Customise** (top right): add, edit, or delete dishes and their rates; change the hotel name, the small line under it, and the thank-you note; pick the receipt paper size (80 mm, 58 mm, or A4).
+- Menu and hotel details are saved in the browser, so they stay after a reload. The order and order number reset on reload.
+- Printing uses the browser print dialog, so any installed printer works: USB, Wi-Fi, or Save as PDF. Read [PRINTING.md](PRINTING.md) for the plan to add one-click and network printing.
+
+The terminal version below still works the same way.
+
 ## What it does
 
 - **Quick orders:** each dish has a short code, so there is no need to type its name.
