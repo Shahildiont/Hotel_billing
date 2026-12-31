@@ -11,6 +11,8 @@ All notable changes to this project. Dates are in UTC.
 - Print plan in `PRINTING.md`.
 - One-click print launchers for Windows, Linux and macOS.
 - Optional local print bridge in `print/bridge.py`.
+- Keyboard shortcuts: `/` for search, `C` for Customise, `B` for the bill preview, and `Esc` to close a dialog.
+- Skip link, social sharing tags, a favicon file, a web app manifest and an editor settings file.
 
 ### Changed
 
