@@ -8,6 +8,8 @@ It runs in the terminal and needs nothing except Python 3.
 
 This repo also has a browser counter for a PC at the billing desk. It works on phones too.
 
+![Hotel Billing counter](preview.png)
+
 - Files: `index.html`, `styles.css`, `app.js`. No build step and no server code.
 - Run it: `python3 -m http.server 3000` in the repo root, then open `http://localhost:3000`.
 - Tap a dish to add it. Search by name or code. Set the table number. Press **Bill & print** to see the receipt and print it.
